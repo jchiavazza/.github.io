@@ -495,6 +495,120 @@ section > .acciones {
 .otra-version h2 { margin: 0 0 8px; font-size: 23px; }
 .otra-version .bajada { margin-bottom: 22px; }
 
+/* ---------------------------------- el homenaje */
+
+/* Sobrio a propósito: la misma superficie del resto del sitio, un
+   filete oscuro arriba como señal de luto y nada que se mueva. Todo lo
+   demás de la portada llama la atención —el botón rojo que titila, el
+   video—; esto tiene que hacer lo contrario. */
+.homenaje {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 26px;
+  align-items: center;
+  margin: 0 0 34px;
+  padding: 26px 28px;
+  border-radius: 18px;
+  border-top: 5px solid var(--texto);
+  box-shadow: var(--relieve);
+}
+.homenaje img {
+  width: 210px;
+  border-radius: 14px;
+  display: block;
+  /* En blanco y negro, que es como se mira una foto así. Sacar esta
+     línea la devuelve a color. */
+  filter: grayscale(100%) contrast(1.02);
+  box-shadow: var(--relieve-chico);
+}
+.homenaje .cinta {
+  margin: 0 0 2px;
+  font-size: 13px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+.homenaje h2 {
+  margin: 0 0 14px;
+  font-size: 28px;
+  line-height: 1.15;
+}
+.homenaje p {
+  margin: 0 0 10px;
+  font-size: 17px;
+  line-height: 1.65;
+  max-width: 62ch;
+}
+.homenaje p:last-child { margin-bottom: 0; }
+.homenaje .gestos { white-space: nowrap; }
+
+/* En el teléfono la foto va arriba y entera: recortada en una tira
+   fina no se le ve la cara, que es lo único que importa acá. */
+@media (max-width: 620px) {
+  .homenaje {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 22px 20px;
+    justify-items: center;
+    text-align: center;
+  }
+  .homenaje img { width: min(260px, 70%); }
+  .homenaje h2 { font-size: 25px; }
+  .homenaje p { max-width: none; font-size: 16px; }
+}
+
+/* La ventana que se abre al entrar. Reusa la caja del resto de los
+   diálogos —`.fondo-lista` y `.caja-lista`— y sólo cambia lo propio:
+   el lazo del rincón y el bloque de adentro, que viene clonado de la
+   portada y no necesita su relieve ni su filete. */
+.fondo-homenaje { z-index: 70; }
+.caja-homenaje {
+  position: relative;
+  width: min(640px, 100%);
+  overflow: visible;
+  padding: 30px 30px 22px;
+  border-top: 5px solid var(--texto);
+}
+.caja-homenaje .adentro { overflow: auto; padding: 0; }
+.caja-homenaje .homenaje img { width: 180px; }
+.caja-homenaje .homenaje {
+  margin: 0;
+  padding: 0;
+  border-top: 0;
+  border-radius: 0;
+  box-shadow: none;
+  gap: 22px;
+}
+
+/* El lazo asoma por arriba del borde: adentro parecería un adorno,
+   y pisado contra la esquina no se lee. `aria-hidden` en el HTML, así
+   que el lector de pantalla no lo nombra. */
+.caja-homenaje .lazo {
+  position: absolute;
+  top: -34px;
+  right: -12px;
+  height: 118px;
+  width: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .3));
+}
+.caja-homenaje .pie-homenaje {
+  margin: 22px 0 0;
+  text-align: right;
+}
+.caja-homenaje .pie-homenaje .boton { cursor: pointer; font-family: inherit; }
+
+/* En el teléfono la caja usa casi todo el ancho, así que el lazo no
+   puede sobresalir a la derecha sin salirse de la pantalla. */
+@media (max-width: 620px) {
+  .caja-homenaje { padding: 24px 20px 18px; }
+  /* Apaisada y chica: lo que tiene que entrar sin scrollear es el
+     texto, no la foto. */
+  .caja-homenaje .homenaje img { width: auto; max-height: 150px; }
+  .caja-homenaje .lazo { height: 78px; top: -24px; right: 4px; }
+  .caja-homenaje .pie-homenaje { text-align: center; }
+}
+
 /* ---------------------------------- próximas fechas */
 
 /* El comunicado de la temporada, arriba de las fechas: el botón y una

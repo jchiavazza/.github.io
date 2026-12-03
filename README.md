@@ -176,6 +176,31 @@ los dos huecos si no hay comunicado. **No caduca solo**, a propósito: un
 comunicado que desaparece el día que vence deja al que lo busca sin
 nada.
 
+## El homenaje de la portada
+
+Al entrar al sitio se abre sola una ventana con el homenaje a Néstor
+Belachur, con el lazo de luto en el rincón. Son cuatro cosas: la
+sección `.homenaje` arriba de todo en `index.html`, sus reglas en
+`estilo.css`, `homenaje.js` y `assets/lazo-luto.png`.
+
+**El texto vive en la portada y la ventana lo clona.** No está escrito
+en el JavaScript: así hay una sola copia, y el que llega sin
+JavaScript —o el buscador— lo lee igual en la página.
+
+**Se retira solo el 1 de febrero de 2027** (`HASTA`, en `homenaje.js`):
+desde ese día no se abre la ventana y además se saca el bloque de la
+portada, así que el sitio vuelve a como estaba sin que nadie se acuerde
+de tocar nada. La fecha se compara **en hora local y no en UTC** —con
+UTC, a las nueve de la noche del 31 de enero acá ya sería febrero—.
+
+> Es una red de seguridad, no un reemplazo: cuando pase esa fecha hay
+> que borrar igual las cuatro cosas. Mientras tanto, el que entre con
+> JavaScript apagado sigue viendo el bloque de la portada.
+
+**Aparece una vez por día**, por navegador, con la fecha guardada en
+`localStorage`. Si el navegador no deja guardar nada —modo privado— se
+muestra igual: es el lado correcto para equivocarse.
+
 ## El video del año no vive en este repositorio
 
 El resumen de la temporada está montado dos veces —apaisado y vertical—
