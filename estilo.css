@@ -584,6 +584,9 @@ section > .acciones {
 .caja-homenaje {
   position: relative;
   width: min(640px, 100%);
+  /* Más que el 86vh del resto de los diálogos: acá no hay una lista
+     larga que recorrer, son diez renglones que tienen que entrar. */
+  max-height: 94vh;
   overflow: visible;
   padding: 30px 30px 22px;
   border-top: 5px solid var(--texto);
@@ -635,6 +638,11 @@ section > .acciones {
     text-align: left;
   }
   .caja-homenaje { padding: 22px 22px 16px; }
+  /* Y la letra un punto más chica: con la fecha debajo del nombre son
+     dos renglones más, y la última frase se iba abajo del borde. */
+  .caja-homenaje .homenaje h2 { font-size: 24px; margin-bottom: 10px; }
+  .caja-homenaje .homenaje .datos { margin: -6px 0 12px; font-size: 14px; }
+  .caja-homenaje .homenaje p { font-size: 15px; line-height: 1.5; margin-bottom: 8px; }
 }
 
 /* ---------------------------------- próximas fechas */
