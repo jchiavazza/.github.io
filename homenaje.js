@@ -11,14 +11,16 @@
 // ya viene cargada cuando la ventana abre.
 //
 // SE RETIRA SOLO EL 1 DE FEBRERO DE 2027. Desde ese día no se abre la
-// ventana y el homenaje deja de estar en el sitio. La fecha se compara
+// ventana y el homenaje deja de estar en el sitio, lazo del escudo
+// incluido. La fecha se compara
 // con la del teléfono, en hora local y no en UTC — con UTC, a las nueve
 // de la noche del 31 de enero ya sería febrero acá.
 //
 // Pasada esa fecha conviene igual borrar las cuatro cosas, porque esto
 // es una red de seguridad y no un reemplazo: el `<script>` de
-// `index.html`, la sección `.homenaje` de la portada, sus reglas del
-// estilo y este archivo.
+// `index.html`, la sección `.homenaje` de la portada, el
+// `<img class="lazo-marca">` del escudo, sus reglas del estilo y este
+// archivo.
 //
 // SE MUESTRA CADA VEZ que se entra a la página, a propósito: no se
 // guarda nada de quién la vio. Para que aparezca una sola vez por día
@@ -46,6 +48,7 @@
 
   if (hoy >= HASTA) {
     bloque.remove();
+    document.querySelectorAll('.lazo-marca').forEach((n) => n.remove());
     return;
   }
 

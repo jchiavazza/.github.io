@@ -179,9 +179,11 @@ nada.
 ## El homenaje de la portada
 
 Al entrar al sitio se abre sola una ventana con el homenaje a Néstor
-Belachur, con el lazo de luto en el rincón. Son cuatro cosas: la
-sección `.homenaje` arriba de todo en `index.html`, sus reglas en
-`estilo.css`, `homenaje.js` y `assets/lazo-luto.png`.
+Belachur, con el lazo de luto en el rincón, y el mismo lazo queda sobre
+la esquina del escudo del club. Son cinco cosas: la sección
+`.homenaje` arriba de todo en `index.html`, el
+`<img class="lazo-marca">` del escudo, sus reglas en `estilo.css`,
+`homenaje.js` y `assets/lazo-luto.png`.
 
 **El bloque de la portada no se ve**: el estilo lo esconde con
 `display: none` y la ventana lo clona. La portada queda como siempre y
@@ -196,12 +198,13 @@ para que el buscador lo lea.
 
 **Se retira solo el 1 de febrero de 2027** (`HASTA`, en `homenaje.js`):
 desde ese día no se abre la ventana y el homenaje deja de estar en el
-sitio, sin que nadie se acuerde de tocar nada. La fecha se compara **en
+sitio —el lazo del escudo incluido—, sin que nadie se acuerde de tocar
+nada. La fecha se compara **en
 hora local y no en UTC** —con UTC, a las nueve de la noche del 31 de
 enero acá ya sería febrero—.
 
 > Es una red de seguridad, no un reemplazo: cuando pase esa fecha hay
-> que borrar igual las cuatro cosas.
+> que borrar igual las cinco cosas.
 
 **Aparece cada vez que se entra**, a propósito: no se guarda nada de
 quién la vio. Para que salga una sola vez por día habría que anotar la

@@ -170,6 +170,21 @@ a { color: var(--acento); }
 .escudos {
   display: flex;
   align-items: center;
+  position: relative;
+}
+
+/* EL LAZO DE LUTO sobre la esquina del escudo, hasta el 1 de febrero
+   de 2027. Lo saca `homenaje.js` ese día, igual que el resto del
+   homenaje —ver *El homenaje de la portada* en el README—. */
+.lazo-marca {
+  position: absolute;
+  top: -8px;
+  left: -14px;
+  height: 66px;
+  width: auto;
+  z-index: 2;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, .35));
 }
 
 /* El resumen del año en video: prende y apaga para que sea lo primero
@@ -516,9 +531,6 @@ section > .acciones {
   width: 210px;
   border-radius: 14px;
   display: block;
-  /* En blanco y negro, que es como se mira una foto así. Sacar esta
-     línea la devuelve a color. */
-  filter: grayscale(100%) contrast(1.02);
   box-shadow: var(--relieve-chico);
 }
 .homenaje .cinta {
@@ -1544,6 +1556,7 @@ footer a:hover { text-decoration: underline; }
   /* Cuatro capturas en una pantalla angosta quedan ilegibles: dos y dos. */
   .capturas { grid-template-columns: repeat(2, 1fr); }
   .barra .marca img { height: 104px; }
+  .lazo-marca { height: 44px; top: -6px; left: -8px; }
   .barra .medalla { height: 78px; }
   .barra .bandera { height: 78px; margin-left: -4px; }
   /* En el celular, de a dos: tres botones no entran sin achicar la letra. */
