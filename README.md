@@ -203,9 +203,9 @@ enero acá ya sería febrero—.
 > Es una red de seguridad, no un reemplazo: cuando pase esa fecha hay
 > que borrar igual las cuatro cosas.
 
-**Aparece una vez por día**, por navegador, con la fecha guardada en
-`localStorage`. Si el navegador no deja guardar nada —modo privado— se
-muestra igual: es el lado correcto para equivocarse.
+**Aparece cada vez que se entra**, a propósito: no se guarda nada de
+quién la vio. Para que salga una sola vez por día habría que anotar la
+fecha en `localStorage` al cerrarla y mirarla antes de abrirla.
 
 ## El video del año no vive en este repositorio
 

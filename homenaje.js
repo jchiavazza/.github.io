@@ -20,15 +20,17 @@
 // `index.html`, la sección `.homenaje` de la portada, sus reglas del
 // estilo y este archivo.
 //
-// SE MUESTRA UNA VEZ POR DÍA, por navegador: al que entra tres veces en
-// la tarde la ventana le aparece una sola. La fecha queda en
-// `localStorage`; si el navegador no deja guardar —modo privado, o el
-// usuario lo bloqueó— se muestra igual, que es el lado correcto para
-// equivocarse.
+// SE MUESTRA CADA VEZ que se entra a la página, a propósito: no se
+// guarda nada de quién la vio. Para que aparezca una sola vez por día
+// habría que anotar la fecha en `localStorage` al cerrarla y mirarla
+// antes de abrirla.
 
 (function () {
-  const CLAVE = 'homenaje-nestor';
   const LAZO = '/assets/lazo-luto.png';
+
+  // La versión que la mostraba una vez por día dejaba una marca. Sin
+  // esto le queda para siempre en el navegador al que entró ese día.
+  try { localStorage.removeItem('homenaje-nestor'); } catch (e) { /* da igual */ }
 
   // El primer día en que ya no se muestra nada.
   const HASTA = '2027-02-01';
@@ -46,15 +48,6 @@
     bloque.remove();
     return;
   }
-
-  // ¿Ya la vio hoy?
-  let visto = null;
-  try {
-    visto = localStorage.getItem(CLAVE);
-  } catch (e) {
-    /* sin localStorage se muestra igual */
-  }
-  if (visto === hoy) return;
 
   const fondo = document.createElement('div');
   fondo.className = 'fondo-lista fondo-homenaje';
@@ -88,11 +81,6 @@
   function esconder() {
     fondo.hidden = true;
     document.body.style.overflow = '';
-    try {
-      localStorage.setItem(CLAVE, hoy);
-    } catch (e) {
-      /* si no se puede guardar, mañana vuelve a aparecer */
-    }
   }
 
   cerrar.addEventListener('click', esconder);
