@@ -609,6 +609,22 @@ section > .acciones {
   .caja-homenaje .pie-homenaje { text-align: center; }
 }
 
+/* Y con poca altura —un teléfono chico, o uno acostado— la foto se
+   achica más todavía: lo que no puede quedar abajo del borde son las
+   palabras. Va por alto y no por ancho, que es lo que falta acá. */
+@media (max-height: 700px) {
+  .caja-homenaje .homenaje img { width: auto; max-height: 150px; }
+  /* Y vuelve a las dos columnas aunque la pantalla sea angosta: con
+     la foto arriba, el texto termina abajo del borde. */
+  .caja-homenaje .homenaje {
+    grid-template-columns: auto 1fr;
+    gap: 18px;
+    justify-items: start;
+    text-align: left;
+  }
+  .caja-homenaje { padding: 22px 22px 16px; }
+}
+
 /* ---------------------------------- próximas fechas */
 
 /* El comunicado de la temporada, arriba de las fechas: el botón y una
