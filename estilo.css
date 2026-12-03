@@ -552,6 +552,14 @@ section > .acciones {
   max-width: 62ch;
 }
 .homenaje p:last-child { margin-bottom: 0; }
+
+/* La fecha y la edad, pegadas al nombre: es el dato, no una frase
+   más. Por eso van más chicas y en el gris del resto de los rótulos. */
+.homenaje .datos {
+  margin: -8px 0 16px;
+  font-size: 15px;
+  color: var(--texto-suave);
+}
 .homenaje .gestos { white-space: nowrap; }
 
 /* En el teléfono la foto va arriba y entera: recortada en una tira
