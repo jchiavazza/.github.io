@@ -497,20 +497,20 @@ section > .acciones {
 
 /* ---------------------------------- el homenaje */
 
-/* Sobrio a propósito: la misma superficie del resto del sitio, un
-   filete oscuro arriba como señal de luto y nada que se mueva. Todo lo
-   demás de la portada llama la atención —el botón rojo que titila, el
-   video—; esto tiene que hacer lo contrario. */
+/* EL BLOQUE NO SE VE EN LA PORTADA. Está en el HTML para que la
+   ventana lo clone —una sola copia del texto— y para que el buscador
+   lo lea, pero la portada queda como siempre: el homenaje se muestra
+   en la ventana y nada más.
+
+   Se esconde con CSS y no con JavaScript a propósito: borrarlo al
+   cargar la página lo dejaría ver un instante, y el salto se nota
+   justo arriba de todo. Escondido igual carga la foto, así que la
+   ventana abre con la imagen ya lista. */
 .homenaje {
-  display: grid;
+  display: none;
   grid-template-columns: auto 1fr;
   gap: 26px;
   align-items: center;
-  margin: 0 0 34px;
-  padding: 26px 28px;
-  border-radius: 18px;
-  border-top: 5px solid var(--texto);
-  box-shadow: var(--relieve);
 }
 .homenaje img {
   width: 210px;
@@ -548,7 +548,6 @@ section > .acciones {
   .homenaje {
     grid-template-columns: 1fr;
     gap: 18px;
-    padding: 22px 20px;
     justify-items: center;
     text-align: center;
   }
@@ -559,8 +558,8 @@ section > .acciones {
 
 /* La ventana que se abre al entrar. Reusa la caja del resto de los
    diálogos —`.fondo-lista` y `.caja-lista`— y sólo cambia lo propio:
-   el lazo del rincón y el bloque de adentro, que viene clonado de la
-   portada y no necesita su relieve ni su filete. */
+   el lazo del rincón y el bloque de adentro, que viene clonado
+   de la portada —escondido ahí— y acá sí se muestra. */
 .fondo-homenaje { z-index: 70; }
 .caja-homenaje {
   position: relative;
@@ -571,14 +570,7 @@ section > .acciones {
 }
 .caja-homenaje .adentro { overflow: auto; padding: 0; }
 .caja-homenaje .homenaje img { width: 180px; }
-.caja-homenaje .homenaje {
-  margin: 0;
-  padding: 0;
-  border-top: 0;
-  border-radius: 0;
-  box-shadow: none;
-  gap: 22px;
-}
+.caja-homenaje .homenaje { display: grid; gap: 22px; }
 
 /* El lazo asoma por arriba del borde: adentro parecería un adorno,
    y pisado contra la esquina no se lee. `aria-hidden` en el HTML, así

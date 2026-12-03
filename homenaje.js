@@ -2,24 +2,23 @@
 //
 // Al entrar al sitio se abre sola una ventana con el homenaje y el lazo
 // de luto en el rincón. Se cierra con el botón, con la tecla Escape o
-// tocando afuera, y detrás queda el homenaje en la portada.
+// tocando afuera, y detrás queda la portada como siempre.
 //
-// El texto NO está acá: está en el `<section class="homenaje">` de la
-// portada, y esta ventana lo clona. Así hay una sola copia —si mañana
-// se corrige una palabra, se corrige en un lugar— y el que llega sin
-// JavaScript, o el buscador, lo lee igual en la página.
+// EL TEXTO NO ESTÁ ACÁ. Está en el `<section class="homenaje">` de la
+// portada, que el estilo deja escondido (`display: none`) y esta
+// ventana clona. Así hay una sola copia —si mañana se corrige una
+// palabra, se corrige en un lugar—, el buscador lo lee igual, y la foto
+// ya viene cargada cuando la ventana abre.
 //
 // SE RETIRA SOLO EL 1 DE FEBRERO DE 2027. Desde ese día no se abre la
-// ventana y además se saca el bloque de la portada: el sitio vuelve a
-// como estaba sin que nadie se acuerde de tocar nada. La fecha se
-// compara con la del teléfono, en hora local y no en UTC — con UTC, a
-// las nueve de la noche del 31 de enero ya sería febrero acá.
+// ventana y el homenaje deja de estar en el sitio. La fecha se compara
+// con la del teléfono, en hora local y no en UTC — con UTC, a las nueve
+// de la noche del 31 de enero ya sería febrero acá.
 //
 // Pasada esa fecha conviene igual borrar las cuatro cosas, porque esto
 // es una red de seguridad y no un reemplazo: el `<script>` de
 // `index.html`, la sección `.homenaje` de la portada, sus reglas del
-// estilo y este archivo. Mientras tanto, el que entre con JavaScript
-// apagado va a seguir viendo el bloque de la portada.
+// estilo y este archivo.
 //
 // SE MUESTRA UNA VEZ POR DÍA, por navegador: al que entra tres veces en
 // la tarde la ventana le aparece una sola. La fecha queda en
@@ -80,9 +79,6 @@
   copia.querySelectorAll('[id]').forEach((n) => n.removeAttribute('id'));
   const quien = copia.querySelector('h2');
   if (quien) quien.id = 'homenaje-quien';
-  bloque.removeAttribute('aria-labelledby');
-  const suyo = bloque.querySelector('#homenaje-quien');
-  if (suyo) suyo.removeAttribute('id');
   fondo.querySelector('.adentro').appendChild(copia);
 
   document.body.appendChild(fondo);

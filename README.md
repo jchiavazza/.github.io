@@ -183,19 +183,25 @@ Belachur, con el lazo de luto en el rincón. Son cuatro cosas: la
 sección `.homenaje` arriba de todo en `index.html`, sus reglas en
 `estilo.css`, `homenaje.js` y `assets/lazo-luto.png`.
 
-**El texto vive en la portada y la ventana lo clona.** No está escrito
-en el JavaScript: así hay una sola copia, y el que llega sin
-JavaScript —o el buscador— lo lee igual en la página.
+**El bloque de la portada no se ve**: el estilo lo esconde con
+`display: none` y la ventana lo clona. La portada queda como siempre y
+el homenaje se muestra en la ventana y nada más. Está escrito en el
+HTML, y no en el JavaScript, para que haya una sola copia del texto y
+para que el buscador lo lea.
+
+> **Se esconde con CSS y no con JavaScript** a propósito: borrarlo al
+> cargar la página lo dejaría ver un instante, y el salto se nota justo
+> arriba de todo. Escondido igual carga la foto, así que la ventana
+> abre con la imagen ya lista.
 
 **Se retira solo el 1 de febrero de 2027** (`HASTA`, en `homenaje.js`):
-desde ese día no se abre la ventana y además se saca el bloque de la
-portada, así que el sitio vuelve a como estaba sin que nadie se acuerde
-de tocar nada. La fecha se compara **en hora local y no en UTC** —con
-UTC, a las nueve de la noche del 31 de enero acá ya sería febrero—.
+desde ese día no se abre la ventana y el homenaje deja de estar en el
+sitio, sin que nadie se acuerde de tocar nada. La fecha se compara **en
+hora local y no en UTC** —con UTC, a las nueve de la noche del 31 de
+enero acá ya sería febrero—.
 
 > Es una red de seguridad, no un reemplazo: cuando pase esa fecha hay
-> que borrar igual las cuatro cosas. Mientras tanto, el que entre con
-> JavaScript apagado sigue viendo el bloque de la portada.
+> que borrar igual las cuatro cosas.
 
 **Aparece una vez por día**, por navegador, con la fecha guardada en
 `localStorage`. Si el navegador no deja guardar nada —modo privado— se

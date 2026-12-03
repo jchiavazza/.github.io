@@ -10,7 +10,7 @@
      archivo google27f9713e6eb2c514.html. No borrar ninguno de los dos. -->
 <meta name="google-site-verification" content="XFqVQXDWMgoB-UdauIgBkN-bCp5_d6BZNYdiPUPmPRA">
 <link rel="icon" href="assets/icono.png">
-<link rel="stylesheet" href="estilo.css?v=87">
+<link rel="stylesheet" href="estilo.css?v=88">
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="Club 9x19 Shooting">
@@ -100,19 +100,22 @@
 
 <main class="envoltorio">
 
-  <!-- EL HOMENAJE. Va antes del encabezado porque es lo primero que
-       tiene que ver el que entra, y vive en un solo bloque —éste y su
-       regla `.homenaje` del estilo— para poder sacarlo de una sola vez
-       cuando corresponda, sin dejar restos por el medio.
+  <!-- EL HOMENAJE. Esto NO se ve en la portada: el estilo lo esconde
+       y `homenaje.js` lo clona adentro de la ventana que se abre al
+       entrar. Está escrito acá, y no en el JavaScript, para que haya
+       una sola copia del texto y para que el buscador lo lea.
+
+       Los `id` se los pone el JavaScript al clon: puestos acá
+       quedarían repetidos en la página.
 
        La foto va en blanco y negro por CSS, no en el archivo: sacarle
        el `filter` la devuelve a color sin volver a generarla. -->
-  <section class="homenaje" aria-labelledby="homenaje-quien">
+  <section class="homenaje">
     <img src="assets/personas/nestor-belachur.jpg"
          alt="Néstor Belachur en el ingreso a la cancha del Tiro Federal de Bahía Blanca, Sección Tiro Dinámico">
     <div class="palabras">
       <p class="cinta">Hasta siempre</p>
-      <h2 id="homenaje-quien">Néstor Belachur</h2>
+      <h2>Néstor Belachur</h2>
       <p>Descansa en paz, amigo. Un referente del tiro, con la pasión en
       la sangre.</p>
       <p>Hiciste de IPSC e IDPA, y todo lo que sea tiro dinámico, un
@@ -1031,7 +1034,7 @@
 </footer>
 
 <script src="inscripcion/torneos.js?v=30"></script>
-<script src="homenaje.js?v=2"></script>
+<script src="homenaje.js?v=3"></script>
 <script src="comunicado-2027.js?v=1"></script>
 <script src="sitio.js?v=47"></script>
 </body>
