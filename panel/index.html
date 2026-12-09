@@ -478,6 +478,7 @@
 
       <div class="acciones-form">
         <button class="boton chico" id="revisar-base" type="button">Revisar la base</button>
+        <span class="estado" id="revisado"></span>
         <p class="estado" id="estado-matches"></p>
       </div>
 
@@ -926,6 +927,7 @@
     const resumenM = document.getElementById('resumen-matches');
     const tablaM = document.getElementById('tabla-matches');
     const boton = document.getElementById('revisar-base');
+    const revisadoEl = document.getElementById('revisado');
 
     estadoM.className = 'estado';
     estadoM.textContent = 'Revisando…';
@@ -950,8 +952,9 @@
 
     resumenM.replaceChildren();
     caja(resumenM, d.total, d.total === 1 ? 'torneo en la nube' : 'torneos en la nube');
-    caja(resumenM, d.delClub, d.delClub === 1 ? 'del club' : 'del club');
-    if (d.porVencer) caja(resumenM, d.porVencer, 'vencen en 3 días o menos');
+    caja(resumenM, d.publicados, d.publicados === 1 ? 'publicado en la web' : 'publicados en la web');
+    // Cuenta también los que ya vencieron: son los más urgentes de mirar.
+    if (d.porVencer) caja(resumenM, d.porVencer, 'vencen ya o en 3 días');
     if (d.sinTiradores) caja(resumenM, d.sinTiradores, 'sin tiradores cargados');
 
     const cuerpo = tablaM.querySelector('tbody');
@@ -980,12 +983,16 @@
         sub.textContent = ' — ' + f.subtitulo;
         torneo.appendChild(sub);
       }
-      if (!f.delClub) {
-        const ajeno = document.createElement('span');
-        ajeno.className = 'marca-estado espera';
-        ajeno.style.marginLeft = '6px';
-        ajeno.textContent = 'DE OTRO CLUB';
-        torneo.appendChild(ajeno);
+      // En positivo y sólo sobre los publicados. Marcar los otros como "de
+      // otro club" sería mentira: lo que la nube sabe es si el torneo está
+      // en la cartelera de /envivo/, no de quién es. Un torneo del club que
+      // nunca se publicó queda afuera del conjunto igual que uno ajeno.
+      if (f.publicado) {
+        const enLaWeb = document.createElement('span');
+        enLaWeb.className = 'marca-estado bien';
+        enLaWeb.style.marginLeft = '6px';
+        enLaWeb.textContent = 'EN LA WEB';
+        torneo.appendChild(enLaWeb);
       }
 
       const etapas = document.createElement('td');
@@ -1026,10 +1033,12 @@
 
     tablaM.hidden = d.filas.length === 0;
     estadoM.className = 'estado';
-    // Sin la hora, un listado no dice si es de ahora o de hace media hora.
-    estadoM.textContent = d.filas.length
-      ? 'Revisada a las ' + new Date().toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' })
-      : 'No hay ningún torneo en la nube.';
+    estadoM.textContent = d.filas.length ? '' : 'No hay ningún torneo en la nube.';
+    // Sin la hora, un listado no dice si es de ahora o de hace media hora. Va
+    // en su propio elemento y no en el estado: si el refresco siguiente
+    // falla, el error no puede dejar la tabla vieja en pantalla sin fecha.
+    revisadoEl.textContent =
+      'Revisada a las ' + new Date().toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' });
   }
 
   async function pedirLasVentas(valor) {
