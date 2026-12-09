@@ -464,6 +464,41 @@
       <!-- Los torneos ya publicados, con qué hacer con cada uno. -->
       <div class="publicados" id="publicados"></div>
     </div>
+
+    <!-- Todos los torneos que hay en Firebase. De sólo lectura: no borra
+         nada. La basura se limpia sola a los 45 días, y un borrado manual
+         no sería definitivo —cualquier teléfono que todavía tenga el match
+         cargado lo vuelve a subir al sincronizar—. -->
+    <div class="bloque" id="bloque-matches" hidden>
+      <h2>Torneos en la nube</h2>
+      <p class="aclaracion">Todos los torneos que hay en <b>Firebase</b>, los
+         del club y los de cualquiera que haya bajado la app de Google Play.
+         Cada uno <b>se borra solo a los 45 días</b> de creado. Esto no borra
+         nada: es para mirar.</p>
+
+      <div class="acciones-form">
+        <button class="boton chico" id="revisar-base" type="button">Revisar la base</button>
+        <p class="estado" id="estado-matches"></p>
+      </div>
+
+      <div class="resumen" id="resumen-matches"></div>
+
+      <div class="tabla-envoltorio">
+        <table id="tabla-matches" hidden>
+          <thead>
+            <tr>
+              <th>Creado</th>
+              <th>Torneo</th>
+              <th>Etapas</th>
+              <th>Tiradores</th>
+              <th>Vence en</th>
+              <th>Código</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
   </section>
 
 </main>
@@ -510,6 +545,7 @@
   const AVISO_BORRAR = 'Sacar este torneo de la página: se borra la tabla publicada y su dirección deja de funcionar. El torneo NO se borra de la app ni de la nube, y se puede volver a publicar pegando su código, aunque la dirección va a ser otra.';
   const PANEL = FUNCIONES + '/panelDescargas';
   const VENTAS = FUNCIONES + '/panelVentasClub';
+  const MATCHES = FUNCIONES + '/panelMatches';
   const clave = document.getElementById('clave');
   const estado = document.getElementById('estado');
   const resumen = document.getElementById('resumen');
@@ -834,6 +870,11 @@
       // en pantalla.
       pedirLasVentas(valor);
       pedirLosInscriptos(valor);
+
+      // Este bloque se destapa vacío: la consulta sale cuando se aprieta
+      // el botón. Lee todos los matches enteros para devolver cuatro
+      // números por renglón, así que no se hace sin que nadie la pida.
+      document.getElementById('bloque-matches').hidden = false;
     } catch (e) {
       estado.className = 'estado mal';
       estado.textContent = 'No se pudo conectar.';
@@ -874,6 +915,121 @@
       renglones.push(grupos.slice(i, i + 4).join('-'));
     }
     return renglones.join('\n');
+  }
+
+  // Los torneos que hay en la nube. La pide el botón, no el ingreso de la
+  // clave. Nada de lo que llega acá tiene datos de competidores: la función
+  // devuelve conteos y los primeros 8 caracteres del código, nunca el
+  // código entero, que es la llave de escritura del torneo.
+  async function pedirLosMatches(valor) {
+    const estadoM = document.getElementById('estado-matches');
+    const resumenM = document.getElementById('resumen-matches');
+    const tablaM = document.getElementById('tabla-matches');
+    const boton = document.getElementById('revisar-base');
+
+    estadoM.className = 'estado';
+    estadoM.textContent = 'Revisando…';
+    boton.disabled = true;
+
+    let d;
+    try {
+      const r = await fetch(MATCHES + '?clave=' + encodeURIComponent(valor));
+      d = await r.json();
+      if (!d.ok) {
+        estadoM.className = 'estado mal';
+        estadoM.textContent = r.status === 401 ? 'Clave incorrecta.' : 'No se pudo consultar.';
+        return;
+      }
+    } catch (e) {
+      estadoM.className = 'estado mal';
+      estadoM.textContent = 'No se pudo consultar.';
+      return;
+    } finally {
+      boton.disabled = false;
+    }
+
+    resumenM.replaceChildren();
+    caja(resumenM, d.total, d.total === 1 ? 'torneo en la nube' : 'torneos en la nube');
+    caja(resumenM, d.delClub, d.delClub === 1 ? 'del club' : 'del club');
+    if (d.porVencer) caja(resumenM, d.porVencer, 'vencen en 3 días o menos');
+    if (d.sinTiradores) caja(resumenM, d.sinTiradores, 'sin tiradores cargados');
+
+    const cuerpo = tablaM.querySelector('tbody');
+    cuerpo.replaceChildren();
+
+    d.filas.forEach((f) => {
+      const tr = document.createElement('tr');
+
+      const creado = document.createElement('td');
+      creado.className = 'cuando';
+      creado.dataset.campo = 'Creado';
+      creado.textContent = f.creadoEn
+        ? new Date(f.creadoEn).toLocaleDateString('es-AR', { day: '2-digit', month: '2-digit', year: '2-digit' })
+        : '—';
+
+      // OJO: el nombre y el subtítulo los escribió quien creó el torneo,
+      // que puede ser cualquiera que bajó la app de Play. Van por
+      // textContent, nunca por innerHTML.
+      const torneo = document.createElement('td');
+      torneo.className = 'que';
+      torneo.dataset.campo = 'Torneo';
+      torneo.textContent = f.nombre;
+      if (f.subtitulo) {
+        const sub = document.createElement('span');
+        sub.className = 'donde';
+        sub.textContent = ' — ' + f.subtitulo;
+        torneo.appendChild(sub);
+      }
+      if (!f.delClub) {
+        const ajeno = document.createElement('span');
+        ajeno.className = 'marca-estado espera';
+        ajeno.style.marginLeft = '6px';
+        ajeno.textContent = 'DE OTRO CLUB';
+        torneo.appendChild(ajeno);
+      }
+
+      const etapas = document.createElement('td');
+      etapas.dataset.campo = 'Etapas';
+      etapas.textContent = f.etapas;
+
+      const tiradores = document.createElement('td');
+      tiradores.dataset.campo = 'Tiradores';
+      tiradores.textContent = f.tiradores;
+
+      const vence = document.createElement('td');
+      vence.dataset.campo = 'Vence en';
+      const marca = document.createElement('span');
+      const dias = f.diasQueFaltan;
+      if (dias === null) {
+        marca.className = 'marca-estado espera';
+        marca.textContent = 'sin fecha';
+      } else if (dias < 0) {
+        marca.className = 'marca-estado mal';
+        marca.textContent = 'ya venció';
+      } else if (dias === 0) {
+        marca.className = 'marca-estado mal';
+        marca.textContent = 'hoy';
+      } else {
+        marca.className = 'marca-estado ' + (dias <= 3 ? 'mal' : dias <= 10 ? 'espera' : 'bien');
+        marca.textContent = dias === 1 ? '1 día' : dias + ' días';
+      }
+      vence.appendChild(marca);
+
+      const codigo = document.createElement('td');
+      codigo.className = 'ip';
+      codigo.dataset.campo = 'Código';
+      codigo.textContent = f.id;
+
+      tr.append(creado, torneo, etapas, tiradores, vence, codigo);
+      cuerpo.appendChild(tr);
+    });
+
+    tablaM.hidden = d.filas.length === 0;
+    estadoM.className = 'estado';
+    // Sin la hora, un listado no dice si es de ahora o de hace media hora.
+    estadoM.textContent = d.filas.length
+      ? 'Revisada a las ' + new Date().toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' })
+      : 'No hay ningún torneo en la nube.';
   }
 
   async function pedirLasVentas(valor) {
@@ -2097,6 +2253,9 @@
     }
   }
 
+  document.getElementById('revisar-base').addEventListener('click', () => {
+    pedirLosMatches(clave.value.trim());
+  });
   document.getElementById('publicar-match').addEventListener('click', publicarUnMatch);
   document.getElementById('codigo-match').addEventListener('keydown', (e) => {
     if (e.key === 'Enter') publicarUnMatch();
