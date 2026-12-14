@@ -10,11 +10,11 @@
 // palabra, se corrige en un lugar—, el buscador lo lee igual, y la foto
 // ya viene cargada cuando la ventana abre.
 //
-// SE RETIRA SOLO EL 1 DE FEBRERO DE 2027. Desde ese día no se abre la
-// ventana y el homenaje deja de estar en el sitio, lazo del escudo
+// SE RETIRA SOLO EL 15 DE DICIEMBRE DE 2026. Desde ese día no se abre
+// la ventana y el homenaje deja de estar en el sitio, lazo del escudo
 // incluido. La fecha se compara
 // con la del teléfono, en hora local y no en UTC — con UTC, a las nueve
-// de la noche del 31 de enero ya sería febrero acá.
+// de la noche del 14 ya sería el 15 acá.
 //
 // Pasada esa fecha conviene igual borrar las cuatro cosas, porque esto
 // es una red de seguridad y no un reemplazo: el `<script>` de
@@ -35,7 +35,7 @@
   try { localStorage.removeItem('homenaje-nestor'); } catch (e) { /* da igual */ }
 
   // El primer día en que ya no se muestra nada.
-  const HASTA = '2027-02-01';
+  const HASTA = '2026-12-15';
 
   const bloque = document.querySelector('.homenaje');
   if (!bloque) return;

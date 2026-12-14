@@ -173,8 +173,8 @@ a { color: var(--acento); }
   position: relative;
 }
 
-/* EL LAZO DE LUTO sobre la esquina del escudo, hasta el 1 de febrero
-   de 2027. Lo saca `homenaje.js` ese día, igual que el resto del
+/* EL LAZO DE LUTO sobre la esquina del escudo, hasta el 15 de
+   diciembre de 2026. Lo saca `homenaje.js` ese día, igual que el resto del
    homenaje —ver *El homenaje de la portada* en el README—. */
 .lazo-marca {
   position: absolute;

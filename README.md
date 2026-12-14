@@ -196,12 +196,13 @@ para que el buscador lo lea.
 > arriba de todo. Escondido igual carga la foto, así que la ventana
 > abre con la imagen ya lista.
 
-**Se retira solo el 1 de febrero de 2027** (`HASTA`, en `homenaje.js`):
+**Se retira solo el 15 de diciembre de 2026** (`HASTA`, en
+`homenaje.js`):
 desde ese día no se abre la ventana y el homenaje deja de estar en el
 sitio —el lazo del escudo incluido—, sin que nadie se acuerde de tocar
 nada. La fecha se compara **en
-hora local y no en UTC** —con UTC, a las nueve de la noche del 31 de
-enero acá ya sería febrero—.
+hora local y no en UTC** —con UTC, a las nueve de la noche del 14 acá
+ya sería el 15—.
 
 > Es una red de seguridad, no un reemplazo: cuando pase esa fecha hay
 > que borrar igual las cinco cosas.
